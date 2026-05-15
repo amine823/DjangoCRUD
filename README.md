@@ -4,7 +4,7 @@ A full-featured CRUD (Create, Read, Update, Delete) web application for managing
 
 ## 📋 Table of Contents
 
-- [Features](#features)
+- [Features](#-features)
 - [Technologies Used](#technologies-used)
 - [Project Structure](#project-structure)
 - [Installation](#installation)
@@ -165,11 +165,10 @@ Access the Django admin panel at `/admin/` to:
 
 
 ## 👨‍💻 Author
-
 **Amine Ezzeddine**
+
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/amine-ezzeddine-8b5a71223/)
 [![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/amine823)
-
 - Email: amine.ezzeddine8@gmail.com
 
 ## 🙏 Acknowledgments
