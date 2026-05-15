@@ -1,0 +1,98 @@
+{% extends 'destinations/base.html' %}
+
+{% block title %}Liste des Destinations{% endblock %}
+
+{% block content %}
+<style>
+    .btn-custom-modify {
+        background-color: #e5db6f;
+        border-color: #5a870a;
+        color: white;
+    }
+    .btn-custom-modify:hover {
+        background-color: #d7c60b;
+        border-color: #949f19;
+        color: white;
+    }
+
+    .btn-custom-delete {
+        background-color: #b02a37;
+        border-color: #b02a37;
+        color: white;
+    }
+    .btn-custom-delete:hover {
+        background-color: #9a1e2a;
+        border-color: #8c1c27;
+        color: white;
+    }
+
+    /* Optional: smooth transition */
+    .btn-custom-modify, .btn-custom-delete {
+        transition: all 0.2s ease-in-out;
+    }
+</style>
+<div class="card">
+    <div class="card-header bg-white">
+        <div class="d-flex justify-content-between align-items-center">
+            <h3 class="mb-0"><i class="bi bi-list-ul"></i> Toutes les Destinations</h3>
+            <a href="{% url 'destination_create' %}" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> Nouvelle Destination
+            </a>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Name</th>
+                        <th>Country</th>
+                        <th>Type</th>
+                        <th>Price</th>
+                        <th>Promotion</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for destination in destinations %}
+                    <tr>
+                        <td class="fw-bold">{{ destination.nom }}</td>
+                        <td>{{ destination.pays }}</td>
+                        <td><span class="badge bg-info">{{ destination.get_type_voyage_display }}</span></td>
+                        <td>
+                            {% if destination.promotion %}
+                                <span class="text-muted text-decoration-line-through">{{ destination.prix_depart }}€</span>
+                                <span class="text-success fw-bold">{{ destination.prix_final }}€</span>
+                            {% else %}
+                                <span class="fw-bold">{{ destination.prix_depart }}€</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if destination.promotion %}
+                                <span class="badge bg-danger">-{{ destination.pourcentage_promo }}%</span>
+                            {% else %}
+                                <span class="text-muted">-</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{% url 'destination_update' destination.pk %}" class="btn btn-sm btn-custom-modify">
+                                <i class="bi bi-pencil"></i> Modify
+                            </a>
+                            <a href="{% url 'destination_delete' destination.pk %}" class="btn btn-sm btn-custom-delete">
+                                <i class="bi bi-trash"></i> Delete
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-4">
+                            No destinations available. <a href="{% url 'destination_create' %}">Add a destination</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
