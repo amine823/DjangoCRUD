@@ -1,6 +1,0 @@
-# Inside the voyage_project/ folder (where manage.py is)
-python manage.py makemigrations
-python manage.py migrate
-python manage.py runserver
-
-http://127.0.0.1:8000/
