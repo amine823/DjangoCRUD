@@ -5,12 +5,12 @@ A full-featured CRUD (Create, Read, Update, Delete) web application for managing
 ## 📋 Table of Contents
 
 - [Features](#-features)
-- [Technologies Used](#technologies-used)
-- [Project Structure](#project-structure)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Screenshots](#screenshots)
-- [Database Schema](#database-schema)
+- [Technologies Used](#-technologies-used)
+- [Project Structure](#-project-structure)
+- [Installation](#-installation)
+- [Usage](#-usage)
+- [Screenshots](#-screenshots)
+- [Database Schema](#-database-schema)
 
 ## ✨ Features
 
